@@ -66,6 +66,10 @@ body {
   margin: 0;
 }
 
+#root .MuiList-root {
+  padding: 0;
+}
+
 h1,
 h2 {
   font-family: var(--heading);

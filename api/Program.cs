@@ -24,10 +24,10 @@ var app = builder.Build();
 
 app.UseHttpsRedirection();
 
-app.UseAuthorization();
-
 app.UseCors(opt => opt.AllowAnyHeader().AllowAnyMethod()
-.WithOrigins("http://localhost:3000/", "https://localhost:3000/"));
+.WithOrigins("http://localhost:3000", "https://localhost:3000"));
+
+app.UseAuthorization();
 
 app.MapControllers();
 
