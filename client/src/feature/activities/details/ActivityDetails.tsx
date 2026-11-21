@@ -1,11 +1,15 @@
 import { Button, Card, CardActions, CardContent, CardMedia, Typography } from "@mui/material"
+import { useActivities } from "../../../lib/hooks/useActivities";
 
 type Props = {
-    activity: Activity
+    selectedActivity: Activity
     cancelActivity : ()=> void;
     openForm: (id: string) => void
 }
-function ActivityDetails({ activity, cancelActivity, openForm }: Props) {
+function ActivityDetails({ selectedActivity, cancelActivity, openForm }: Props) {
+    const {activities} = useActivities()
+    const activity = activities?.find(x=>x.id === selectedActivity.id)
+    if(!activity) return <Typography>Loading....</Typography>
 
     return (
         <Card sx={{ borderRadius: 3 }}>
