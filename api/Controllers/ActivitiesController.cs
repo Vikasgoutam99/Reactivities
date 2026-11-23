@@ -19,7 +19,7 @@ namespace api.Controllers
         [HttpGet("{id}")]
         public async Task<ActionResult<Activity>> GetActivityDetails(string id)
         {
-            return await Mediator.Send(new GetActivityDetails.Query { Id = id});
+            return await Mediator.Send(new GetActivityDetails.Query { Id = id }); // Map to 404 if not found
         }
         [HttpPost]
         public async Task<ActionResult<string>> CreateActivity(Activity activity)

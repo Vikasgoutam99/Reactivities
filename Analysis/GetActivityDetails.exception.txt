@@ -1,0 +1,5 @@
+Activity not found - Handler throws System.Exception on FindAsync null
+Controller: GET /Activities/{id}
+Query: GetActivityDetails.Query { Id = id }
+Exception: Activity not found
+Suggested fix: Use NotFoundException or validate ID before DB call

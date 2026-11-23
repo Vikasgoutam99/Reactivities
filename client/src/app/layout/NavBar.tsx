@@ -1,13 +1,11 @@
-import { Box, AppBar, Toolbar, Typography, Container, MenuItem, MenuList, Button } from "@mui/material"
+import { Box, AppBar, Toolbar, Typography, Container, MenuItem, MenuList } from "@mui/material"
 //import MenuIcon from "@mui/icons-material/Menu"
 import { Group } from "@mui/icons-material"
+import { NavLink } from "react-router"
+import MenuItemLink from "../shared/components/MenuItemLink"
 
 
-type Props = {
-    openForm: () => void;
-}
-
-function NavBar({openForm}: Props) {
+function NavBar() {
     return (
         <Box sx={{ flexGrow: 1 }}>
             <AppBar position="static" sx={{
@@ -16,21 +14,20 @@ function NavBar({openForm}: Props) {
                 <Container maxWidth='xl'>
                     <Toolbar sx={{ display: 'flex', justifyContent: 'space-between' }}>
                         <MenuList>
-                            <MenuItem sx={{display: 'flex', gap: 2}}>
-                                <Group fontSize="large"/>
+                            <MenuItem component={NavLink} to='/' sx={{ display: 'flex', gap: 2 }}>
+                                <Group fontSize="large" />
                                 <Typography variant="h4" sx={{ fontWeight: 'bold' }}>Reactivity</Typography>
                             </MenuItem>
                         </MenuList>
-                        <MenuList sx={{ display: 'flex'}}>
-                            <MenuItem sx={{fontSize:'1.2rem', textTransform:'uppercase', fontWeight:'bold' }}>
-                            Activities</MenuItem>
-                            <MenuItem sx={{fontSize:'1.2rem', textTransform:'uppercase', fontWeight:'bold' }}>
-                            About</MenuItem>
-                            <MenuItem sx={{fontSize:'1.2rem', textTransform:'uppercase', fontWeight:'bold' }}>
-                            Contact</MenuItem>
+                        <Box>
+                            <MenuList sx={{ display: 'flex', flexDirection: 'row', gap: 1 }}>                         
+                                <MenuItemLink to='/activities' > Activities</MenuItemLink>
+                                <MenuItemLink to='/createActivity'>Create Activity</MenuItemLink>
+                            </MenuList> 
+                        </Box>
+                        <MenuList>
+                            <MenuItem>Placeholder for user menu</MenuItem>
                         </MenuList>
-                        <Button onClick={openForm} size="large" variant="contained" color="warning">
-                            Create Activity</Button>
                     </Toolbar>
                 </Container>
             </AppBar>

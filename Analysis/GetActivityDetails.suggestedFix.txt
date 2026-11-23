@@ -1,0 +1,4 @@
+Throw NotFoundException("Activity not found");
+// or validate Id and log before DB call
+// if (string.IsNullOrWhiteSpace(request.Id)) return NotFound();
+// var activity = await context.Activities.FindAsync(request.Id, cancellationToken);

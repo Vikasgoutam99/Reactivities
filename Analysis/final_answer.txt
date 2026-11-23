@@ -1,0 +1,1 @@
+Activity not found exception in GetActivityDetails handler. Suggested fix: throw NotFoundException instead of Exception, and optionally validate ID or log before DB call.
