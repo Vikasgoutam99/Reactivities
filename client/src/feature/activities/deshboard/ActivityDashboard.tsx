@@ -1,5 +1,7 @@
 import Grid from "@mui/material/Grid"
 import ActivityList from "./ActivityList";
+import ActivityFilters from "./ActivityFilters";
+
 
 function ActivityDashboard() {
           
@@ -10,7 +12,7 @@ function ActivityDashboard() {
                 />
             </Grid>
             <Grid size={5}>
-                Activity Filter placed here
+                <ActivityFilters/>
             </Grid>
         </Grid>
     )
