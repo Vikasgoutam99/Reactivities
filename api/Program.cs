@@ -3,6 +3,9 @@ using Application.Core;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
 using AutoMapper;
+using FluentValidation;
+using Application.Activities.Validators;
+using api.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,14 +17,22 @@ builder.Services.AddDbContext<AppDbContext>(opt =>
     opt.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
 });
 builder.Services.AddCors();
-builder.Services.AddMediatR(opt => opt.RegisterServicesFromAssemblyContaining<GetActivityList.Handler>());
-builder.Services.AddMediatR(opt => opt.RegisterServicesFromAssemblyContaining<GetActivityDetails.Handler>());
+
+builder.Services.AddMediatR(opt => {
+    opt.RegisterServicesFromAssemblyContaining<GetActivityList.Handler>();
+    opt.RegisterServicesFromAssemblyContaining<GetActivityDetails.Handler>();
+    opt.AddOpenBehavior(typeof(ValidationBehavior<,>));
+});
+
 builder.Services.AddAutoMapper(config => config.AddMaps(typeof(MappingProfiles).Assembly));
+builder.Services.AddValidatorsFromAssemblyContaining<CreateActivityValidator>();
+builder.Services.AddTransient<ExceptionMiddleware>();
 
 
 
 var app = builder.Build();
 
+app.UseMiddleware<ExceptionMiddleware>();
 app.UseHttpsRedirection();
 
 app.UseCors(opt => opt.AllowAnyHeader().AllowAnyMethod()

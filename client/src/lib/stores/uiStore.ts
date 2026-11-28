@@ -1,0 +1,13 @@
+import { makeAutoObservable } from "mobx"
+
+
+export default class UiStore{
+    isLoading= false
+
+    constructor(){
+        makeAutoObservable(this)
+    }
+    isBusy(){this.isLoading=true}
+    isIdel(){this.isLoading=false}
+}
+

@@ -1,30 +1,40 @@
 ﻿using AutoMapper;
+using Application.Core;
 using Domain;
 using MediatR;
 using Persistence;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Application.Activities.DTOs;
 
 namespace Application.Activities.Commands
 {
     public class EditActivity
     {
-        public class Command : IRequest
+        public class Command : IRequest<Result<Unit>>
         {
-            public required Activity Activity;
+            public required EditActivityDto ActivityDto;
         }
 
-        public class Handler(AppDbContext context, IMapper mapper) : IRequestHandler<Command>
+        public class Handler(AppDbContext context, IMapper mapper) : IRequestHandler<Command, Result<Unit>>
         {
-            public async Task Handle(Command request, CancellationToken cancellationToken)
+            public async Task<Result<Unit>> Handle(Command request, CancellationToken cancellationToken)
             {
-                var activity = await context.Activities.FindAsync([request.Activity.Id], cancellationToken)
-                    ?? throw new Exception("Cannot find the activity");
+                var activity = await context.Activities.FindAsync(
+                    [request.ActivityDto.Id, cancellationToken], cancellationToken: cancellationToken);
 
-                mapper.Map(request.Activity, activity);
+                if (activity == null)
+                    return Result<Unit>.Failure("Activity not found", 404);
 
-                await context.SaveChangesAsync(cancellationToken);
+                mapper.Map(request.ActivityDto, activity);
+
+                var result = await context.SaveChangesAsync(cancellationToken) > 0;
+
+                if (!result)
+                    return Result<Unit>.Failure("Failed to update the activity", 400);
+
+                return Result<Unit>.Success(Unit.Value);
             }
         }
     }
