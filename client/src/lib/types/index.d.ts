@@ -1,7 +1,7 @@
 type Activity = {
   id: string
   title: string
-  date: string
+  date: Date
   description: string
   category: string
   isCancelled: boolean
@@ -9,4 +9,36 @@ type Activity = {
   venue: string
   latitude: number
   longitude: number
+}
+
+export type Root = Root2[]
+
+export interface LocationIQSuggestion {
+  place_id: string
+  osm_id: string
+  osm_type: string
+  licence: string
+  lat: string
+  lon: string
+  boundingbox: string[]
+  class: string
+  type: string
+  display_name: string
+  display_place: string
+  display_address: string
+  address: Address
+}
+
+export interface LocationIQAddress {
+  name: string
+  road?: string
+  neighbourhood?: string
+  suburb?: string
+  city?: string
+  state?: string
+  postcode?: string
+  country: string
+  country_code: string
+  county?: string
+  town?: string
 }

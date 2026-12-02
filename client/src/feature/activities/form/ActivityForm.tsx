@@ -1,36 +1,57 @@
-import { Paper, Typography, Box, TextField, Button } from "@mui/material"
-import { type FormEvent } from "react"
+import { Paper, Typography, Box, Button } from "@mui/material"
 import { useActivities } from "../../../lib/hooks/useActivities"
 import { useNavigate, useParams } from "react-router";
+import { useForm} from "react-hook-form";
+import { useEffect } from "react";
+import { activitySchema, type ActivitySchema } from "../../../lib/schemas/activitySchema";
+import {zodResolver} from '@hookform/resolvers/zod'
+import TextInput from "../../../app/shared/components/TextInput";
+import { categoryOptions } from "./categoryOptions";
+import SelectInput from "../../../app/shared/components/SelectInput";
+import DateTimeInput from "../../../app/shared/components/DateTimeInput";
+import LocationInput from "../../../app/shared/components/LocationInput";
 
 function ActivityForm() {
  
-    const navigate = useNavigate();
+    const{ handleSubmit, reset, control} = useForm<ActivitySchema>({
+        mode: 'onTouched',
+        resolver: zodResolver(activitySchema)
+    })
     const{id} = useParams();
     const{updateActivity, CreateActivity, activity, isLoadingActivity} = useActivities(id)
+    const navigate = useNavigate();
 
-    const handleSubmit = async (event : FormEvent<HTMLFormElement>)=>{
-        event.preventDefault();
-
-        const formData = new FormData(event.currentTarget)
-        const data: {[key: string]: FormDataEntryValue} = {}
-        formData.forEach((value, key) =>{
-            data[key] = value;
-        }) 
-
-        if(activity) {
-            data.id= activity.id
-            await updateActivity.mutateAsync(data as unknown as Activity)
-            navigate(`/activities/${activity.id}`)
-        }
-        else{
-            CreateActivity.mutate(data as unknown as Activity, {
-                onSuccess: (id) => {
-                    navigate(`/activities/${id}`)
-        }});
+    const onSubmit = (data: ActivitySchema)=>{
+        const{location, ...rest} = data;
+        const flatteneddata = {...rest, ...location}
+        try {
+            if(activity){
+                updateActivity.mutate({...activity, ...flatteneddata},{
+                    onSuccess: () => navigate(`/activities/${activity.id}`)
+                })
+            }
+            else{
+                CreateActivity.mutate(flatteneddata,{
+                    onSuccess: (id) => navigate(`/activities/${id}`)
+                })
+            }
+        } catch (error) {
+            
         }
         
     }
+
+    useEffect(()=>{
+        if(activity) reset(
+            {...activity,
+                location: {
+                    city: activity.city,
+                    venue: activity.venue,
+                    latitude: activity.latitude,
+                    longitude: activity.longitude 
+                }
+            });
+    }, [activity, reset])
 
     if (isLoadingActivity) return <Typography>Loading activity...</Typography>;
 
@@ -39,16 +60,20 @@ function ActivityForm() {
             <Typography variant="h5" gutterBottom color="primary">
                 {activity ? 'Edit Activity' : 'Create Activity'}
             </Typography>
-            <Box component='form' onSubmit={handleSubmit} sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-                <TextField name='title' label='Title' defaultValue={activity?.title || ''} />
-                <TextField name='description' label='Description' defaultValue={activity?.category || ''} multiline rows={3} />
-                <TextField name='category' defaultValue={activity?.category || ''} label='Category' />
-                <TextField name='date' defaultValue={activity?.date ? 
-                    new Date(activity.date).toISOString().split('T')[0]
-                    : new Date().toISOString().split('T')[0]}
-                     label='Date' type="date" />
-                <TextField name='city' defaultValue={activity?.city || ''} label='City' />
-                <TextField name='venue' defaultValue={activity?.venue || ''} label='Venue' />
+            <Box component='form' onSubmit={handleSubmit(onSubmit)} sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+                <TextInput label='Title' control={control} name='title'/>
+                <TextInput label='Description' control={control} name='description'/>
+                 <Box sx={{ display: 'flex', gap: 3 }}>
+                    <SelectInput
+                        items={categoryOptions}
+                        label='Category'
+                        control={control}
+                        name='category'
+                    />
+                    <DateTimeInput label='Date' control={control} name='date' />
+                </Box>
+                <LocationInput label='Enter Location Input' control={control} name='location'/>
+
                 <Box sx={{ display:'flex', justifyContent:'end', gap:3}}>
                     <Button onClick={()=>{}} color='inherit'>Cancel</Button>
                     <Button 

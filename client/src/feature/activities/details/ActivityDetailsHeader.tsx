@@ -63,7 +63,7 @@ const isCancelled = false;
                             variant="contained"
                             color="primary"
                             component={Link}
-                            to={`/manage/activityId`}
+                            to={`/manage/${activity.id}`}
                             disabled={isCancelled}
                         >
                             Manage Event
