@@ -11,6 +11,14 @@ type Activity = {
   longitude: number
 }
 
+type User = {
+    id: string
+    email: string
+    displayName: string
+    image?: string
+}
+
+
 export type Root = Root2[]
 
 export interface LocationIQSuggestion {

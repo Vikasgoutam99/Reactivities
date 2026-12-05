@@ -14,16 +14,17 @@ namespace api.Controllers
     {
         [AllowAnonymous]
         [HttpGet]
-        public async Task<ActionResult<List<Activity>>> GetActivities()
+        public async Task<ActionResult<List<ActivityDto>>> GetActivities()
         {
             return await Mediator.Send(new GetActivityList.Query());
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<Activity>> GetActivityDetails(string id)
+        public async Task<ActionResult<ActivityDto>> GetActivityDetails(string id)
         {
             return HandleResult(await Mediator.Send(new GetActivityDetails.Query { Id = id })); // Map to 404 if not found
         }
+        
         [HttpPost]
         public async Task<ActionResult<string>> CreateActivity([FromBody] CreateActivityDto activityDto)
         {
@@ -31,18 +32,28 @@ namespace api.Controllers
                 new CreateActivity.Command { ActivityDto = activityDto }));
         }
 
-        [HttpPut]
-        public async Task<ActionResult> EditActivity(EditActivityDto activityDto)
+        [HttpPut("{id}")]
+        [Authorize(Policy = "IsActivityHost")]
+        public async Task<ActionResult> EditActivity(string id, [FromBody] EditActivityDto activityDto)
         {
+            activityDto.Id = id;
             return HandleResult(await Mediator.Send(
                 new EditActivity.Command { ActivityDto = activityDto }));
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Policy = "IsActivityHost")]
         public async Task<ActionResult> DeleteActivity(string id)
         {
             return HandleResult(await Mediator.Send(
                 new DeleteActivity.Command { Id = id }));
+        }
+
+        [HttpPost("{id}/attend")]
+        public async Task<ActionResult> Attend(string id)
+        {
+            return HandleResult(await Mediator.Send(
+                new UpdateAttendance.Command { Id = id }));
         }
     }
 }

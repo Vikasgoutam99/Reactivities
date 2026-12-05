@@ -5,10 +5,13 @@ import { useActivities } from '../../../lib/hooks/useActivities';
 
 function ActivityList() {
 
-  const{activities, isPending} = useActivities()
+  const{activities, isLoading} = useActivities()
       
-  if(!activities || isPending ) {
+  if(isLoading ) {
         return <Typography>Loading...</Typography>
+      }
+  if(! activities || activities.length === 0) {
+        return <Typography>No activities found.</Typography>
       }
   return (
      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>

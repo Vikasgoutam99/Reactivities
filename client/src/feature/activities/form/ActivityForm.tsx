@@ -10,6 +10,8 @@ import { categoryOptions } from "./categoryOptions";
 import SelectInput from "../../../app/shared/components/SelectInput";
 import DateTimeInput from "../../../app/shared/components/DateTimeInput";
 import LocationInput from "../../../app/shared/components/LocationInput";
+import type { Activity } from "../../../lib/types";
+import { toast } from "react-toastify";
 
 function ActivityForm() {
  
@@ -24,21 +26,22 @@ function ActivityForm() {
     const onSubmit = (data: ActivitySchema)=>{
         const{location, ...rest} = data;
         const flatteneddata = {...rest, ...location}
-        try {
-            if(activity){
-                updateActivity.mutate({...activity, ...flatteneddata},{
-                    onSuccess: () => navigate(`/activities/${activity.id}`)
-                })
-            }
-            else{
-                CreateActivity.mutate(flatteneddata,{
-                    onSuccess: (id) => navigate(`/activities/${id}`)
-                })
-            }
-        } catch (error) {
-            
+        const onError = (error: unknown) => {
+            toast.error(Array.isArray(error) ? error.join(', ') : 'Failed to save activity');
         }
-        
+
+        if(activity){
+            updateActivity.mutate({...activity, ...flatteneddata} as Activity,{
+                onSuccess: () => navigate(`/activities/${activity.id}`),
+                onError
+            })
+        }
+        else{
+            CreateActivity.mutate(flatteneddata as Activity,{
+                onSuccess: (id) => navigate(`/activities/${id}`),
+                onError
+            })
+        }
     }
 
     useEffect(()=>{
