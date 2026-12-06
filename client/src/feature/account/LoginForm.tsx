@@ -56,7 +56,7 @@ function LoginForm() {
             <Typography sx={{ textAlign: 'center' }}>
                 Don't have an account?
                 <Typography sx={{ ml: 2 }} component={Link} to='/register' color='primary'>
-                    Sign up
+                    Sign Up
                 </Typography>
             </Typography>
         </Paper>
