@@ -78,7 +78,7 @@ function ActivityForm() {
                 <LocationInput label='Enter Location Input' control={control} name='location'/>
 
                 <Box sx={{ display:'flex', justifyContent:'end', gap:3}}>
-                    <Button onClick={()=>{}} color='inherit'>Cancel</Button>
+                    <Button onClick={()=>{navigate(-1)}} color='inherit'>Cancel</Button>
                     <Button 
                         type="submit" 
                         color='success' 

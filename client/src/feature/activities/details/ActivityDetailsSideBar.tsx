@@ -1,8 +1,10 @@
+import { Link } from "@mui/icons-material";
 import { Paper, Typography, List, ListItem, Chip, ListItemAvatar, Avatar, ListItemText, Grid } from "@mui/material";
 
 function ActivityDetailsSideBar() {
-  const following = true;
+    const following = true;
     const isHost = true;
+    const attendee = { id: 'bob' };
     return (
         <>
             <Paper
@@ -22,7 +24,7 @@ function ActivityDetailsSideBar() {
                 <Grid container sx={{ alignItems: 'center' }}>
                     <Grid size={8}>
                         <List sx={{ display: 'flex', flexDirection: 'column' }}>
-                            <ListItem>
+                            <ListItem component= {Link} to={`/profiles/${attendee.id}`} sx={{ display: 'flex', alignItems: 'center', gap: 1 }}    >
                                 <ListItemAvatar>
                                     <Avatar
                                         alt={'attendee name'}
