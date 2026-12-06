@@ -24,9 +24,12 @@ jobs:
           node-version: '24.x'
 
       - name: Install deps and build react app
+        working-directory: client
+        env:
+          VITE_API_URL: /api
         run: |
          cd client
-         npm.cmd install
+         npm.cmd ci
          npm.cmd run build
       - name: Set up .NET Core
         uses: actions/setup-dotnet@v4
