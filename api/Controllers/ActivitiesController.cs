@@ -10,7 +10,7 @@ using Persistence;
 
 namespace api.Controllers
 {
-    public class ActivitiesController(AppDbContext context) : BaseApiController
+    public class ActivitiesController : BaseApiController
     {
         [AllowAnonymous]
         [HttpGet]

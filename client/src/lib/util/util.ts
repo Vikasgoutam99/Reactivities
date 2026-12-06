@@ -1,5 +1,5 @@
 import { type DateArg, format } from "date-fns"
-import z from "zod"
+import {z} from "zod"
 
 export default function formatDate(date: DateArg<Date>) {
   return format(date, 'dd MMM yyyy h:mm a')
