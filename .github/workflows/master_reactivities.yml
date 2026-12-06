@@ -28,7 +28,6 @@ jobs:
         env:
           VITE_API_URL: /api
         run: |
-         cd client
          npm.cmd ci
          npm.cmd run build
       - name: Set up .NET Core
